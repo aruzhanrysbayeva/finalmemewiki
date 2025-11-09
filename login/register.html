@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>register-memewiki</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="icon" href="../pics/favicon.png">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg border-bottom border-body my-navbar" data-bs-theme="light">
+        <div class="container-fluid">
+            <a class="navbar-brand mb-0 h1" href="#">memewiki.
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav" aria-controls="navbarNav"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="../gallery/gallery.html">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link" href="../random/index.html">Random meme</a></li>
+                <li class="nav-item"><a class="nav-link" href="../game/spy.html">Game</a></li>
+                <li class="nav-item"><a class="nav-link" href="../test/index.html">Test</a></li>
+                <li class="nav-item"><a class="nav-link" href="../contact.html">Contact</a></li>
+                <li class="nav-item"><a class="nav-link active" href="../login/login.html">Log in</a></li>
+                </ul>
+            </div>
+            <button id="theme-toggle">dark mode &#x263E</button>
+        </div>
+    </nav>
+    <div class="form-container">
+        <h1 class="text-center mb-4 mt-5">Registration</h1>
+        <form id="registerForm" class="mx-auto" style="max-width: 300px;">
+            <div class="mb-3">
+                <label for="name" class="form-label">Full Name:</label>
+                <input type="text" class="form-control" id="name" name="name" placeholder="Name Surname" required>
+            </div>
+            <div class="mb-3">
+                <label for="username" class="form-label">Username:</label>
+                <input type="text" class="form-control" id="username" name="username" placeholder="username..." required>
+            </div>
+            <div class="mb-3">
+                <label for="email" class="form-label">Email:</label>
+                <input type="email" class="form-control" id="email" name="email" placeholder="email@email.com" required>
+            </div>
+            <div class="mb-3">
+                <label for="phone" class="form-label">Phone number:</label>
+                <input type="tel" class="form-control" id="phone" name="phone" pattern="^\+7\d{3}\d{3}\d{2}\d{2}$" 
+                placeholder="+7 XXX XXX XX XX" oninvalid="this.setCustomValidity('Please use format: +7 XXX XXX XX XX')" 
+                oninput="this.setCustomValidity('')" required>
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">Password:</label>
+                <input type="password" class="form-control" id="password" name="password" placeholder="password..."
+                minlength="8"
+           oninvalid="this.setCustomValidity('Password must be at least 8 characters')"
+           oninput="this.setCustomValidity('')"  required>
+            </div>
+            <div class="mb-3">
+                <label for="password-con" class="form-label">Confirm Password:</label>
+                <input type="password" class="form-control" id="password-con" name="confirm" placeholder="repeat the password..." required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Register</button>
+        </form>
+        <p class="text-center mt-3">Already have an account? <a href="login.html">Log in</a></p><br>
+    </div>
+    <footer class="mt-auto text-center py-1 my-footer"><div class="container-fluid">
+    <p>&copy; 2025 memewiki. All rights reserved.</p></div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        //Тут мы извлекаем юзеров из локал стораджа(Сам без понятия где этот локал сторадж)
+        //P.S Удалить все можно прописав localStorage.clear() в консоли
+        //!TODO: Сделать нормальный стиль для этой страницыы
+        document.getElementById('registerForm').addEventListener('submit', e => {
+            e.preventDefault();
+
+            const form = new FormData(e.target);
+            const name=form.get('name');
+            const username = form.get('username').trim();
+            const email = form.get('email').trim();
+            const phone=form.get('phone');
+            const password = form.get('password');
+            const confirm = form.get('confirm');
+
+            if (password !== confirm) {
+                alert('Passwords do not match!');
+                return;
+            }
+
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            if (users.find(u => u.email === email)) {
+                alert('This email is already registered!');
+                return;
+            }
+
+            users.push({ name, username, email, phone, password });
+            localStorage.setItem('users', JSON.stringify(users));
+
+            alert('Registration successful!');
+            window.location.href = 'login.html';
+        });
+
+        const toggle = document.getElementById("theme-toggle");
+const body = document.body;
+
+if (localStorage.getItem("theme") === "dark") {
+  body.classList.add("dark-mode");
+  toggle.textContent = "light mode \u{263C}";
+}
+
+toggle.addEventListener("click", () => {
+  body.classList.toggle("dark-mode");
+
+  if (body.classList.contains("dark-mode")) {
+    toggle.textContent = "light mode \u{263C}";
+    localStorage.setItem("theme", "dark");
+  } else {
+    toggle.textContent = "dark mode \u{263E}";
+    localStorage.setItem("theme", "light");
+  }
+});
+
+    </script>
+</body>
+
+</html>

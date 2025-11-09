@@ -1,0 +1,104 @@
+{
+    "memes": [
+        {
+            "id": 1,
+            "title": "Distracted Boyfriend",
+            "image": "https://i.imgflip.com/1ur9b0.jpg",
+            "description": "Classic meme about a guy who got distracted by another girl while his girlfriend is nearby. Used to demonstrate preferences or choices between two options.",
+            "category": "Classic",
+            "likes": 15420,
+            "views": 98234,
+            "shares": 3421
+        },
+        {
+            "id": 2,
+            "title": "Mocking SpongeBob",
+            "image": "https://i.imgflip.com/1otk96.jpg",
+            "description": "SpongeBob with a chicken on his hand, used for mocking someone's words. The text is usually written in alternating case.",
+            "category": "SpongeBob",
+            "likes": 23156,
+            "views": 145678,
+            "shares": 5234
+        },
+        {
+            "id": 3,
+            "title": "Woman Yelling at Cat",
+            "image": "https://i.imgflip.com/345v97.jpg",
+            "description": "Meme with a yelling woman on the left and an unhappy cat at the table on the right. Used to demonstrate conflict situations or misunderstandings.",
+            "category": "Animals",
+            "likes": 31245,
+            "views": 187456,
+            "shares": 6789
+        },
+        {
+            "id": 4,
+            "title": "Drake Hotline Bling",
+            "image": "https://i.imgflip.com/30b1gx.jpg",
+            "description": "Drake rejects one thing (top panel) and approves another (bottom panel). Ideal for comparing two options.",
+            "category": "Music",
+            "likes": 28934,
+            "views": 156234,
+            "shares": 4567
+        },
+        {
+            "id": 5,
+            "title": "Change My Mind",
+            "image": "https://i.imgflip.com/24y43o.jpg",
+            "description": "Steven Crowder sitting at a table with a sign inviting to change his mind. Used for provocative statements.",
+            "category": "Debates",
+            "likes": 19876,
+            "views": 123456,
+            "shares": 3987
+        },
+        {
+            "id": 6,
+            "title": "Bernie Sanders Mittens",
+            "image": "https://upload.wikimedia.org/wikipedia/en/0/0f/Bernie_Sanders_mittens.jpg",
+            "description": "Bernie Sanders sitting at the inauguration with mittens and crossed arms. Used to show inertia. Became a viral meme in 2021.",
+            "category": "Politics",
+            "likes": 42356,
+            "views": 234567,
+            "shares": 8765
+        },
+        {
+            "id": 7,
+            "title": "Expanding Brain",
+            "image": "https://i.imgflip.com/1jwhww.jpg",
+            "description": "Four panels with an expanding brain. Used to show progression of ideas from simple to absurd.",
+            "category": "Classic",
+            "likes": 18234,
+            "views": 112345,
+            "shares": 2876
+        },
+        {
+            "id": 8,
+            "title": "Is This a Pigeon?",
+            "image": "https://i.imgflip.com/1o00in.jpg",
+            "description": "Anime character pointing at a butterfly asking 'is this a pigeon?'. Used for incorrect identification of things.",
+            "category": "Anime",
+            "likes": 21456,
+            "views": 134567,
+            "shares": 4123
+        },
+        {
+            "id": 9,
+            "title": "Two Buttons",
+            "image": "https://i.imgflip.com/1g8my4.jpg",
+            "description": "Person sweating, not knowing which of two buttons to press. Shows a difficult choice between two bad options.",
+            "category": "Classic",
+            "likes": 16789,
+            "views": 98765,
+            "shares": 3012
+        },
+        {
+            "id": 10,
+            "title": "Disaster Girl",
+            "image": "https://i.imgflip.com/23ls.jpg",
+            "description": "Girl smiling ominously in front of a burning house. Used for schadenfreude or sabotage.",
+            "category": "Classic",
+            "likes": 25678,
+            "views": 167890,
+            "shares": 5432
+        }
+    ]
+}
